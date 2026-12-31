@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d1c" />
+  <title>Happy New Year 2027 | A Little Surprise</title>
+  <style>
+    :root {
+      --gold: #f4d58d;
+      --cream: #fff4d8;
+      --pink: #ff7896;
+      --muted: #c8c6d5;
+      --panel: rgba(18, 24, 49, .88);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; padding: 24px 14px;
+      display: grid; place-items: center; overflow-x: hidden;
+      color: var(--cream); text-align: center;
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(90, 105, 180, .28), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(167, 65, 104, .2), transparent 35%),
+        linear-gradient(145deg, #111a38, #080b18 65%, #130d22);
+    }
+    body::before, body::after {
+      content: "✦"; position: fixed; color: rgba(244,213,141,.55);
+      font-size: 24px; animation: twinkle 3s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    body::before { top: 10%; left: 8%; }
+    body::after { right: 9%; bottom: 12%; animation-delay: 1.4s; }
+    .card {
+      width: min(100%, 490px); position: relative; padding: 28px 22px;
+      border: 1px solid rgba(244,213,141,.28); border-radius: 26px;
+      background: var(--panel); backdrop-filter: blur(14px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.06);
+      overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0 18% auto; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .eyebrow { color: var(--gold); letter-spacing: 2px; font-size: 11px; text-transform: uppercase; }
+    h1, h2 { color: var(--gold); font-weight: 650; }
+    h1 { font-size: clamp(29px, 8vw, 42px); line-height: 1.18; }
+    h2 { font-size: 25px; }
+    p { line-height: 1.8; color: var(--muted); }
+    .step { display: none; animation: appear .55s ease both; }
+    .step.active { display: block; }
+    button, textarea {
+      width: 100%; margin-top: 13px; padding: 13px 15px;
+      border-radius: 13px; font: inherit; font-size: 15px;
+    }
+    button {
+      border: 0; color: #21172a; font-weight: 750; cursor: pointer;
+      background: linear-gradient(120deg, #f7df9f, #d99a55 55%, #e88b80);
+      box-shadow: 0 8px 24px rgba(214,155,85,.18);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    button:active { transform: scale(.98); }
+    button.secondary {
+      color: var(--cream); background: rgba(255,255,255,.07);
+      border: 1px solid rgba(244,213,141,.25); box-shadow: none;
+    }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    #heartCanvas {
+      width: 100%; max-width: 330px; height: 240px; display: block;
+      margin: 14px auto; border-radius: 17px;
+      background: rgba(255,255,255,.035);
+      border: 1px dashed rgba(244,213,141,.35);
+      touch-action: none; cursor: crosshair;
+    }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 16px 0; }
+    .gallery img {
+      width: 100%; height: 155px; object-fit: cover; display: block;
+      border-radius: 14px; border: 1px solid rgba(244,213,141,.45);
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .lantern { font-size: 55px; animation: float 3s ease-in-out infinite; }
+    .promise-box {
+      text-align: left; white-space: pre-line; font-size: 14px; line-height: 1.9;
+      color: #f1e8d6; background: rgba(255,255,255,.045);
+      padding: 16px; border-radius: 15px; border: 1px solid rgba(244,213,141,.16);
+    }
+    .count-label { color: var(--muted); }
+    #countNum { font-size: 88px; margin: 20px 0; color: var(--gold); text-shadow: 0 0 35px rgba(244,213,141,.28); }
+    textarea {
+      resize: vertical; min-height: 94px; color: white; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(244,213,141,.25); outline: none;
+    }
+    textarea:focus { border-color: var(--gold); }
+    textarea::placeholder { color: #aaa8b8; }
+    .tiny { font-size: 12px; color: #9999aa; margin-top: 18px; }
+    .heart { color: var(--pink); }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%,100% { transform: translateY(5px); } 50% { transform: translateY(-12px); } }
+    @keyframes twinkle { from { opacity: .25; transform: scale(.8) rotate(0); } to { opacity: .9; transform: scale(1.2) rotate(20deg); } }
+    @media (max-width: 380px) {
+      .card { padding: 24px 15px; }
+      .gallery img { height: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="s1" class="step active">
+      <div class="eyebrow">A little surprise for you</div>
+      <p>✉️ তোমার জন্য একটি ছোট্ট খাম এসেছে</p>
+      <h2 id="toName"></h2>
+      <p>নতুন বছরের আগে তোমার জন্য কিছু কথা জমিয়ে রেখেছি…</p>
+      <button onclick="go('s2')">খাম খুলে দেখো ✨</button>
+      <div class="tiny">Made with love <span class="heart">♥</span></div>
+    </section>
+
+    <section id="s2" class="step">
+      <div class="eyebrow">A tiny little challenge</div>
+      <h2>প্রথম দরজাটি খোলো</h2>
+      <p>Canvas-এর ভেতরে থাকা হার্টটির ওপর আঙুল বা মাউস দিয়ে আঁকো।</p>
+      <canvas id="heartCanvas" width="660" height="480" aria-label="Draw a heart here"></canvas>
+      <p id="secretMsg"></p>
+      <button class="secondary" onclick="clearCanvas()">আবার আঁকো</button>
+      <button id="openDoorBtn" onclick="go('s3')" disabled>হার্ট আঁকলে দরজা খুলবে 🔒</button>
+    </section>
+
+    <section id="s3" class="step">
+      <div class="eyebrow">Our little memories</div>
+      <h2>কিছু স্মৃতি, কিছু প্রতিশ্রুতি</h2>
+      <div class="gallery">
+        <img src="photo1.jpeg" alt="আমাদের একটি স্মৃতি" />
+        <img src="photo2.jpg" alt="আমাদের একটি স্মৃতি" />
+        <img src="photo3.jpg" alt="আমাদের একটি স্মৃতি" />
+        <img src="photo4.jpg" alt="আমাদের একটি স্মৃতি" />
+      </div>
+      <div class="lantern">🏮</div>
+      <div id="promiseText" class="promise-box"></div>
+      <button onclick="startCountdown()">নতুন বছরকে স্বাগত জানাই ✨</button>
+    </section>
+
+    <section id="s4" class="step">
+      <div class="eyebrow">A new chapter begins</div>
+      <p class="count-label">Ready?</p>
+      <h1 id="countNum">3</h1>
+      <p>নতুন বছর, নতুন স্মৃতি, একই যত্ন। <span class="heart">♥</span></p>
+    </section>
+
+    <section id="s5" class="step">
+      <div class="eyebrow">A fresh beginning</div>
+      <h1>🎉 Happy New Year 2027!</h1>
+      <p id="finalTo"></p>
+      <div class="gallery">
+        <img src="photo2.jpg" alt="একটি বিশেষ স্মৃতি" />
+        <img src="photo3.jpg" alt="একটি বিশেষ স্মৃতি" />
+      </div>
+      <p>২০২৭ আমাদের জন্য সুন্দর, শান্তিময় আর আনন্দে ভরা হোক। <span class="heart">🤍</span></p>
+      <textarea id="replyInput" rows="3" placeholder="তোমার উত্তর বা নতুন বছরের প্রতিশ্রুতি লিখো..."></textarea>
+      <button onclick="sendWhatsApp()">WhatsApp-এ উত্তর পাঠাও 💌</button>
+      <p class="tiny">এই ছোট্ট সারপ্রাইজটা শুধু তোমার জন্য। 🤍🪷</p>
+    </section>
+  </main>
+
+  <script>
+    const recipient = "Morium jannat meem 🤍🪷";
+    const msg = "নতুন বছরের প্রতিটি দিন তোমার হাসিতে, শান্তিতে আর ভালোবাসায় ভরে উঠুক। 🤍🪷";
+    const promise = `Morium jannat meem 🤍🪷, ২০২৭ সালের এই নতুন দরজার সামনে দাঁড়িয়ে আমার হৃদয়ের সবচেয়ে শান্ত ও দৃঢ় প্রতিশ্রুতিটা তোমাকে দিচ্ছি। গত সময়ের সব হাসি, সব অভিমান, সব অজানা ভয় আর অপেক্ষার পর আজ শুধু এটুকুই বলতে চাই—দূরত্ব যতই বাড়ুক, সময় যতই কঠিন হোক, আর চারপাশের ব্যস্ততা যতই ঘিরে ধরুক, আমি তোমার হাতটা ছাড়ব না।
+
+আমি কথা দিচ্ছি, তোমার স্বপ্নগুলোকে নিজের স্বপ্নের মতোই সম্মান করব; যখন তুমি ক্লান্ত হয়ে পড়বে, তখন নিঃশব্দে তোমার পাশে বসব; আর যখন তুমি নতুন কোনো আকাশ ছুঁতে চাইবে, তখন সবচেয়ে জোরে হাততালি দেব। আমাদের সম্পর্কটাকে শুধু কথার ওপর নয়, ধৈর্য, বিশ্বাস আর ছোট ছোট যত্নের ওপর দাঁড় করিয়ে রাখব।
+
+নতুন বছরে তোমার প্রতিটি সকাল হোক স্বস্তির, প্রতিটি সন্ধ্যা হোক ভালোবাসার, আর প্রতিটি দিন হোক আরও কাছাকাছি আসার। হ্যাপি নিউ ইয়ার ২০২৭, আমার প্রিয় মানুষ। 🤍🪷
+— Shahabuddin`;
+
+    // Replace this with the intended WhatsApp number, including country code and without +.
+    const phone = "8801609061502";
+
+    document.getElementById("toName").textContent = "To: " + recipient;
+    document.getElementById("secretMsg").textContent = msg;
+    document.getElementById("promiseText").textContent = promise;
+
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+    const openDoorBtn = document.getElementById("openDoorBtn");
+    let drawing = false, strokeLength = 0, lastPt = null;
+
+    function drawGuideHeart() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2 + 16);
+      ctx.beginPath();
+      for (let t = 0; t <= Math.PI * 2 + .04; t += .04) {
+        const x = 16 * Math.pow(Math.sin(t), 3) * 10.2;
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * 10.2;
+        if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.setLineDash([12, 12]);
+      ctx.strokeStyle = "rgba(244,213,141,.5)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const src = e.touches ? e.touches[0] : e;
+      return {
+        x: (src.clientX - rect.left) * canvas.width / rect.width,
+        y: (src.clientY - rect.top) * canvas.height / rect.height
+      };
+    }
+    function startDraw(e) {
+      if (e.cancelable) e.preventDefault();
+      drawing = true; lastPt = getPos(e);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = getPos(e);
+      ctx.beginPath(); ctx.moveTo(lastPt.x, lastPt.y); ctx.lineTo(pt.x, pt.y);
+      ctx.strokeStyle = "#ff7896"; ctx.lineWidth = 9; ctx.lineCap = "round";
+      ctx.stroke();
+      strokeLength += Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
+      lastPt = pt;
+      if (strokeLength > 520) {
+        openDoorBtn.disabled = false;
+        openDoorBtn.textContent = "দরজা খুলে ফেলো 🚪✨";
+      }
+    }
+    function endDraw() { drawing = false; lastPt = null; }
+    function clearCanvas() {
+      strokeLength = 0; openDoorBtn.disabled = true;
+      openDoorBtn.textContent = "হার্ট আঁকলে দরজা খুলবে 🔒";
+      drawGuideHeart();
+    }
+    canvas.addEventListener("pointerdown", startDraw);
+    canvas.addEventListener("pointermove", moveDraw);
+    window.addEventListener("pointerup", endDraw);
+    window.addEventListener("pointercancel", endDraw);
+    drawGuideHeart();
+
+    function go(id) {
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function startCountdown() {
+      go("s4");
+      let n = 3;
+      const el = document.getElementById("countNum");
+      el.textContent = n;
+      const timer = setInterval(() => {
+        n--;
+        if (n > 0) el.textContent = n;
+        else {
+          clearInterval(timer);
+          document.getElementById("finalTo").textContent = recipient + " — তোমার জন্য রইল আমার নতুন বছরের সব শুভকামনা!";
+          go("s5");
+        }
+      }, 1000);
+    }
+    function sendWhatsApp() {
+      const reply = document.getElementById("replyInput").value.trim() || "Happy New Year 2027!";
+      const message = encodeURIComponent(`Happy New Year 2027! আমার প্রতিশ্রুতি: ${reply}`);
+      const cleanPhone = phone.replace(/\D/g, "");
+      const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${message}` : `https://wa.me/?text=${message}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
